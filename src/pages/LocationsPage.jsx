@@ -17,6 +17,7 @@ import { ROUTE_TITLES } from '../config/routeTitles';
 import { getBaseUrl } from '../utils/getAssetUrl';
 import { normalizePhoneForTel } from '../utils/phone';
 import { buildBreadcrumbArray } from '../schemas/breadcrumbSchema';
+import { activeAmenities } from '../schemas/locationSchema';
 
 /** Build a flat image list from a location's photos object */
 const getLocationImages = (photos, locationName) => {
@@ -46,7 +47,6 @@ const LocationsPage = () => {
   // Filter to only active locations (status === 'open')
   const activeLocations = allLocations.filter((loc) => loc.status === 'open');
 
-  const [userLoadedMaps, setUserLoadedMaps] = useState(() => []);
   const [userCoords, setUserCoords] = useState(null);
 
   const textColor = { color: 'var(--color-text)' };
@@ -68,7 +68,6 @@ const LocationsPage = () => {
     locations: activeLocations,
   });
   const preferredLocationId = sortedLocations[0]?.id;
-  const loadedMaps = new Set(userLoadedMaps);
 
   const locations = sortedLocations.map((loc) => ({
     ...loc,
@@ -84,17 +83,6 @@ const LocationsPage = () => {
     }),
     distanceText: Number.isFinite(loc.distance) ? formatDistance(loc.distance) : null,
   }));
-
-  const handleLoadMap = useCallback((locationId) => {
-    setUserLoadedMaps((prev) => (prev.includes(locationId) ? prev : [...prev, locationId]));
-  }, []);
-
-  const handleLoadMapClick = useCallback(
-    (e) => {
-      handleLoadMap(e.currentTarget.dataset.locationId);
-    },
-    [handleLoadMap]
-  );
 
   return (
     <div className="min-h-screen pt-32 pb-16" style={{ backgroundColor: 'var(--color-bg)' }}>
@@ -324,7 +312,7 @@ const LocationsPage = () => {
                           Amenities
                         </h3>
                         <div className="flex flex-wrap gap-2">
-                          {(location.amenities || []).map((amenity, idx) => (
+                          {activeAmenities(location.amenities).map((amenity, idx) => (
                             <span
                               key={idx}
                               className="px-3 py-1 rounded-full text-sm font-inter font-semibold"
@@ -349,76 +337,35 @@ const LocationsPage = () => {
                       />
                     </div>
                     <div className="w-full aspect-[4/3] min-h-[18rem] max-h-[28rem] order-2 relative">
-                      {location.id === preferredLocationId ? (
-                        location.mapUrl && loadedMaps.has(location.id) ? (
-                          <>
-                            <iframe
-                              title={`Google Maps - ${location.name}`}
-                              src={location.mapUrl}
-                              width="100%"
-                              height="100%"
-                              style={{ border: 0, borderRadius: 0 }}
-                              allowFullScreen
-                              loading="lazy"
-                              referrerPolicy="no-referrer-when-downgrade"
-                            />
-                            <a
-                              href={location.google.mapLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="absolute bottom-4 right-4 px-4 py-2 rounded-full text-xs font-semibold shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2"
-                              style={{ backgroundColor: 'var(--color-primary)', color: 'var(--color-text-on-primary)' }}
-                              aria-label={`Open ${location.name} in Google Maps`}
-                              onClick={() =>
-                                trackEvent('directions_click', {
-                                  location_id: location.id,
-                                  source: 'locations_map_overlay',
-                                })
-                              }
-                            >
-                              Open in Google Maps
-                            </a>
-                          </>
-                        ) : (
-                          <div
-                            className="w-full h-full flex flex-col items-center justify-center gap-4 text-center px-6"
-                            style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
+                      {location.mapUrl ? (
+                        <>
+                          <iframe
+                            title={`Google Maps - ${location.name}`}
+                            src={location.mapUrl}
+                            width="100%"
+                            height="100%"
+                            style={{ border: 0, borderRadius: 0 }}
+                            allowFullScreen
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                          />
+                          <a
+                            href={location.google.mapLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="absolute bottom-4 right-4 px-4 py-2 rounded-full text-xs font-semibold shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2"
+                            style={{ backgroundColor: 'var(--color-primary)', color: 'var(--color-text-on-primary)' }}
+                            aria-label={`Open ${location.name} in Google Maps`}
+                            onClick={() =>
+                              trackEvent('directions_click', {
+                                location_id: location.id,
+                                source: 'locations_map_overlay',
+                              })
+                            }
                           >
-                            <p className="font-inter text-sm" style={{ color: 'var(--color-text-muted)' }}>
-                              {location.mapUrl
-                                ? 'Load the interactive map to view directions and details.'
-                                : 'Open this location in Google Maps for directions.'}
-                            </p>
-                            {location.mapUrl ? (
-                              <button
-                                type="button"
-                                data-location-id={location.id}
-                                onClick={handleLoadMapClick}
-                                className="px-4 py-2 min-h-[44px] rounded-full text-sm font-semibold focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                                style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-primary)' }}
-                                aria-label={`Load interactive map for ${location.name}`}
-                              >
-                                Load Map
-                              </button>
-                            ) : null}
-                            <a
-                              href={location.google.mapLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:rounded"
-                              style={{ color: 'var(--color-accent)' }}
-                              aria-label={`Open ${location.name} in Google Maps`}
-                              onClick={() =>
-                                trackEvent('directions_click', {
-                                  location_id: location.id,
-                                  source: 'locations_map_inline',
-                                })
-                              }
-                            >
-                              Open in Google Maps
-                            </a>
-                          </div>
-                        )
+                            Open in Google Maps
+                          </a>
+                        </>
                       ) : (
                         <div
                           className="w-full h-full flex flex-col items-center justify-center gap-4 text-center px-6"
@@ -433,6 +380,7 @@ const LocationsPage = () => {
                             rel="noopener noreferrer"
                             className="px-4 py-2 rounded-full text-sm font-semibold focus-visible:ring-2 focus-visible:ring-offset-2"
                             style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-primary)' }}
+                            aria-label={`Open ${location.name} in Google Maps`}
                             onClick={() =>
                               trackEvent('directions_click', {
                                 location_id: location.id,
