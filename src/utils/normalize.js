@@ -6,6 +6,7 @@
  */
 
 import { resolveServiceIcon } from './serviceIconMap.jsx';
+import { LOCATIONS as STATIC_LOCATIONS } from '../data/locations';
 
 import { sortSizes } from './menuHelpers';
 
@@ -130,6 +131,13 @@ export const normalizeLocation = (loc, source) => {
       interior: loc.images.interior ? [loc.images.interior] : [],
       thumbnail: loc.images.storefront || null,
     };
+  }
+
+  // The locations API does not carry photos yet (images: null), so fall back
+  // to the static photos for the same location id.
+  if (!normalized.photos) {
+    const staticLocation = STATIC_LOCATIONS.find((l) => l.id === loc.id);
+    if (staticLocation?.photos) normalized.photos = staticLocation.photos;
   }
 
   // Ensure amenities is always an array of { name, value } objects

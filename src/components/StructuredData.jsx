@@ -11,7 +11,7 @@ import { buildReturnPolicySchema } from '../schemas/returnPolicySchema';
 import { buildBreadcrumbSchema } from '../schemas/breadcrumbSchema';
 import { buildWebApplicationSchema } from '../schemas/webApplicationSchema';
 import { buildServiceListSchema } from '../schemas/serviceSchema';
-import { buildLocationListSchema } from '../schemas/locationSchema';
+import { activeAmenities, buildLocationListSchema } from '../schemas/locationSchema';
 
 const StructuredData = ({ type = 'LocalBusiness', data = {} }) => {
   const { companyData } = useCompanyData();
@@ -218,7 +218,7 @@ const StructuredData = ({ type = 'LocalBusiness', data = {} }) => {
             email: companyData.contact.email || companyData.location.contact.email,
           },
           // Amenities from location data (Google-recognized names, API-ready structure)
-          amenityFeature: (companyData.location.amenities || []).map((amenity) => ({
+          amenityFeature: activeAmenities(companyData.location.amenities).map((amenity) => ({
             '@type': 'LocationFeatureSpecification',
             name: amenity.name,
             value: amenity.value,
