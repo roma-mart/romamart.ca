@@ -3,7 +3,7 @@
  * PWA implementation with smart caching strategies
  */
 
-const CACHE_VERSION = /* __CACHE_VERSION__ */ 'roma-mart-3c52d76c';
+const CACHE_VERSION = /* __CACHE_VERSION__ */ 'roma-mart-dad43fc7';
 const BASE_URL = '/';
 
 // Assets to cache immediately on install
@@ -19,20 +19,20 @@ const PRECACHE_ASSETS = [
   `${BASE_URL}android/android-launchericon-512-512.png`,
   `${BASE_URL}ios/180.png`,
   `${BASE_URL}windows11/Square150x150Logo.scale-100.png`,
-    `${BASE_URL}assets/AboutPage-BWUjQUXd.js`,
-  `${BASE_URL}assets/AccessibilityPage-CHeh_nTZ.js`,
-  `${BASE_URL}assets/ContactPage-Brd-F17Z.js`,
-  `${BASE_URL}assets/CookiesPage-2mzRf1ON.js`,
+    `${BASE_URL}assets/AboutPage-atuEuCpW.js`,
+  `${BASE_URL}assets/AccessibilityPage-C123F4uk.js`,
+  `${BASE_URL}assets/ContactPage-DmDb6Vn3.js`,
+  `${BASE_URL}assets/CookiesPage-BG5VgCHh.js`,
   `${BASE_URL}assets/ImageCarousel-b0S804s-.js`,
-  `${BASE_URL}assets/LocationsPage-BEMqeBkg.js`,
-  `${BASE_URL}assets/NotFoundPage-ZHboADv4.js`,
-  `${BASE_URL}assets/PrivacyPage-Dnd9OfFR.js`,
-  `${BASE_URL}assets/ReturnPolicyPage-DGEJ0WU2.js`,
-  `${BASE_URL}assets/RoCafePage-DQmZ7_qO.js`,
-  `${BASE_URL}assets/ServicesPage-BTdY5uQO.js`,
-  `${BASE_URL}assets/TermsPage-CTLe4Yf8.js`,
+  `${BASE_URL}assets/LocationsPage-C39KfabR.js`,
+  `${BASE_URL}assets/NotFoundPage-BOVD1kuy.js`,
+  `${BASE_URL}assets/PrivacyPage-BP7b1tkY.js`,
+  `${BASE_URL}assets/ReturnPolicyPage-By-TVFI5.js`,
+  `${BASE_URL}assets/RoCafePage-vCplr6b2.js`,
+  `${BASE_URL}assets/ServicesPage-BzxcTpEM.js`,
+  `${BASE_URL}assets/TermsPage-ClVlQTJJ.js`,
   `${BASE_URL}assets/icons-DbykNz_i.js`,
-  `${BASE_URL}assets/index-DX6PLYiF.js`,
+  `${BASE_URL}assets/index-CPPPy2EC.js`,
   `${BASE_URL}assets/index-HMiwOfKL.css`,
   `${BASE_URL}assets/motion-DeN7Dc_O.js`,
   `${BASE_URL}assets/react-vendor-CPjnESO9.js`,
