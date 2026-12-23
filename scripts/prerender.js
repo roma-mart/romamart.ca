@@ -7,7 +7,7 @@ import COMPANY_DATA, { PLACES_GLOBAL_KEY } from '../src/config/company_data.js';
 import { ROUTE_TITLES } from '../src/config/routeTitles.js';
 import { buildMenuItemSchema } from '../src/schemas/menuItemSchema.js';
 import { buildServiceListSchema } from '../src/schemas/serviceSchema.js';
-import { buildLocationListSchema } from '../src/schemas/locationSchema.js';
+import { activeAmenities, buildLocationListSchema } from '../src/schemas/locationSchema.js';
 import { buildFAQSchema } from '../src/schemas/faq.js';
 import { writeRedirects } from './generate-redirects.js';
 import { getAggregateRating } from './fetch-places-rating.js';
@@ -678,7 +678,7 @@ const buildStructuredData = (routePath = '/', apiData = {}) => {
       ...(location?.google?.mapLink ? { hasMap: location.google.mapLink } : {}),
       openingHoursSpecification,
       sameAs: Object.values(COMPANY_DATA.socialLinks || {}),
-      amenityFeature: (location?.amenities || []).map((amenity) => ({
+      amenityFeature: activeAmenities(location?.amenities).map((amenity) => ({
         '@type': 'LocationFeatureSpecification',
         name: amenity.name,
         value: amenity.value,
