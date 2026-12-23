@@ -54,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrated `build.rollupOptions` → `build.rolldownOptions` and object-form `manualChunks` → `codeSplitting.groups` with regex test patterns
 - Removed `overrides.esbuild` from package.json (no longer needed)
 - Updated `dependabot.yml`: removed major-version ignores for vite, @vitejs/plugin-react, vitest, jsdom (now on latest majors)
+- Privacy policy (Phase 11d): added third-party service providers, Quebec Law 25 rights (portability, de-indexing, right to be forgotten), the GDPR Article 17 forward-reference, a 72-hour breach-notification section, and a last-updated date.
 
 ### Fixed
 - Menu and add-on prices from the API are always converted from cents to dollars. The old `>= 100` heuristic left sub-$1 items as dollars, so an 88-cent cookie rendered as "$88.00" (#224).
