@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed `overrides.esbuild` from package.json (no longer needed)
 - Updated `dependabot.yml`: removed major-version ignores for vite, @vitejs/plugin-react, vitest, jsdom (now on latest majors)
 
+### Fixed
+- Menu and add-on prices from the API are always converted from cents to dollars. The old `>= 100` heuristic left sub-$1 items as dollars, so an 88-cent cookie rendered as "$88.00" (#224).
+- Locations page: photo carousel falls back to the static location photos when the API returns `images: null`; amenities with `value: false` (Seating, Outdoor Seating, Drive-Through, Delivery) are no longer shown on the page or published in the LocalBusiness/LocationList JSON-LD; the Google Maps embed now renders inline for every location instead of behind a "Load Map" click.
+
 ## [2.8.0] - 2026-04-12
 
 ### Added
