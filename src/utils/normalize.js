@@ -25,17 +25,6 @@ export const normalizeEnum = (s) => (s ? s.toLowerCase().replace(/\s+/g, '_') : 
 const centsToDollars = (cents) => (typeof cents === 'number' ? cents / 100 : 0);
 
 /**
- * Detects whether prices in a sizes array are likely in cents.
- * Prices >= 100 that are integers are treated as cents.
- * @param {Array<{price: number}>} sizes
- * @returns {boolean}
- */
-const isLikelyCents = (sizes) => {
-  if (!Array.isArray(sizes) || sizes.length === 0) return false;
-  return sizes.some((s) => typeof s.price === 'number' && Number.isInteger(s.price) && s.price >= 100);
-};
-
-/**
  * Extracts a single category string from the API's `categories` array.
  * Strips the "RoCafe " prefix to produce canonical names (e.g. "Hot Coffee").
  * @param {Array<string>|undefined} categories
@@ -60,7 +49,8 @@ const extractCategory = (categories) => {
 export const normalizeMenuItem = (item, source) => {
   if (!item) return item;
 
-  const needsPriceConversion = source === 'api' && (isLikelyCents(item.sizes) || isLikelyCents(item.addOns));
+  // The source is the contract: API prices are cents, static prices are dollars.
+  const needsPriceConversion = source === 'api';
 
   const rawSizes = Array.isArray(item.sizes)
     ? item.sizes.map((size) => ({

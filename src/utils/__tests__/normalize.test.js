@@ -106,23 +106,27 @@ describe('normalize utilities', () => {
       expect(normalizeMenuItem(undefined, 'api')).toBeUndefined();
     });
 
-    it('should be idempotent (normalizing twice produces same result)', () => {
+    it('should convert sub-dollar API prices (88 cents -> $0.88)', () => {
       const apiItem = {
-        id: 'cof-latte-001',
-        name: 'Latte',
-        sizes: [{ name: 'Medium', price: 449 }],
-        addOns: [{ id: 1, name: 'Extra Shot', price: 100 }],
-        category: 'Hot Coffee',
+        id: 'cook-001',
+        name: 'Cookie',
+        sizes: [{ name: 'One Size', price: 88 }],
+        addOns: [{ id: 1, name: 'Warmed', price: 0 }],
+        category: 'Bakery',
         availableAt: ['loc-wellington-001'],
       };
 
-      const firstPass = normalizeMenuItem(apiItem, 'api');
-      // After conversion, prices are in dollars (4.49, 1.00) — both < 100
-      // Second pass with 'api' source should detect they're already dollars
-      const secondPass = normalizeMenuItem(firstPass, 'api');
+      const result = normalizeMenuItem(apiItem, 'api');
 
-      expect(secondPass.sizes[0].price).toBe(firstPass.sizes[0].price);
-      expect(secondPass.addOns[0].price).toBe(firstPass.addOns[0].price);
+      expect(result.sizes[0].price).toBe(0.88);
+      expect(result.addOns[0].price).toBe(0);
+    });
+
+    it('should treat the source as the contract (api converts, static passes through)', () => {
+      const item = { id: 'x', name: 'X', sizes: [{ name: 'One Size', price: 88 }], addOns: [] };
+
+      expect(normalizeMenuItem(item, 'api').sizes[0].price).toBe(0.88);
+      expect(normalizeMenuItem(item, 'static').sizes[0].price).toBe(88);
     });
 
     it('should preserve unknown fields (forward-compatible)', () => {
