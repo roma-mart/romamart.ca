@@ -177,6 +177,22 @@ describe('normalize utilities', () => {
       expect(result.photos).toBeUndefined(); // No images → no photos mapping
     });
 
+    it('should fall back to static photos when the API location has no images', () => {
+      const apiLocation = {
+        id: 'loc-wellington-001',
+        name: 'Roma Mart Convenience',
+        images: null,
+        services: [],
+        amenities: [],
+      };
+
+      const result = normalizeLocation(apiLocation, 'api');
+
+      expect(result.photos).toBeDefined();
+      expect(result.photos.primary).toContain('/images/romamart-opening1.png');
+      expect(result.photos.interior.length).toBeGreaterThan(0);
+    });
+
     it('should preserve existing photos for static locations', () => {
       const staticLocation = {
         id: 'loc-wellington-001',
