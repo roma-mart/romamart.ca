@@ -6,6 +6,7 @@
  */
 
 import { resolveServiceIcon } from './serviceIconMap.jsx';
+import { LOCATIONS as STATIC_LOCATIONS } from '../data/locations';
 
 import { sortSizes } from './menuHelpers';
 
@@ -23,17 +24,6 @@ export const normalizeEnum = (s) => (s ? s.toLowerCase().replace(/\s+/g, '_') : 
  * @returns {number}
  */
 const centsToDollars = (cents) => (typeof cents === 'number' ? cents / 100 : 0);
-
-/**
- * Detects whether prices in a sizes array are likely in cents.
- * Prices >= 100 that are integers are treated as cents.
- * @param {Array<{price: number}>} sizes
- * @returns {boolean}
- */
-const isLikelyCents = (sizes) => {
-  if (!Array.isArray(sizes) || sizes.length === 0) return false;
-  return sizes.some((s) => typeof s.price === 'number' && Number.isInteger(s.price) && s.price >= 100);
-};
 
 /**
  * Extracts a single category string from the API's `categories` array.
@@ -60,7 +50,8 @@ const extractCategory = (categories) => {
 export const normalizeMenuItem = (item, source) => {
   if (!item) return item;
 
-  const needsPriceConversion = source === 'api' && (isLikelyCents(item.sizes) || isLikelyCents(item.addOns));
+  // The source is the contract: API prices are cents, static prices are dollars.
+  const needsPriceConversion = source === 'api';
 
   const rawSizes = Array.isArray(item.sizes)
     ? item.sizes.map((size) => ({
@@ -140,6 +131,13 @@ export const normalizeLocation = (loc, source) => {
       interior: loc.images.interior ? [loc.images.interior] : [],
       thumbnail: loc.images.storefront || null,
     };
+  }
+
+  // The locations API does not carry photos yet (images: null), so fall back
+  // to the static photos for the same location id.
+  if (!normalized.photos) {
+    const staticLocation = STATIC_LOCATIONS.find((l) => l.id === loc.id);
+    if (staticLocation?.photos) normalized.photos = staticLocation.photos;
   }
 
   // Ensure amenities is always an array of { name, value } objects

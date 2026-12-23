@@ -12,6 +12,17 @@ import COMPANY_DATA from '../config/company_data.js';
 import { parse12hTo24h } from '../utils/dateHelpers.js';
 
 /**
+ * Amenities the store actually has. The API returns every amenity row, including
+ * value:false entries (Seating, Drive-Through, Delivery...). Publishing those as
+ * LocationFeatureSpecification tells search engines the store offers a feature
+ * it does not.
+ * @param {Array<{name?: string, value?: boolean}>} amenities
+ * @returns {Array<{name?: string, value?: boolean}>}
+ */
+export const activeAmenities = (amenities) =>
+  Array.isArray(amenities) ? amenities.filter((a) => a && a.value !== false) : [];
+
+/**
  * Build opening hours specification from location hours data
  * @param {Object} hours - Hours object from location data
  * @returns {Array<Object>|null} Array of OpeningHoursSpecification objects
@@ -161,8 +172,9 @@ export const buildLocationSchema = (location, _options = {}) => {
   schema.logo = cd.logoUrl;
 
   // Add amenities from location data (Google-recognized names, API-ready structure)
-  if (location.amenities && Array.isArray(location.amenities) && location.amenities.length > 0) {
-    schema.amenityFeature = location.amenities.map((amenity) => ({
+  const amenities = activeAmenities(location.amenities);
+  if (amenities.length > 0) {
+    schema.amenityFeature = amenities.map((amenity) => ({
       '@type': 'LocationFeatureSpecification',
       name: safeString(amenity.name),
       value: amenity.value,
