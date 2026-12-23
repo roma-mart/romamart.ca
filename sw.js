@@ -3,7 +3,7 @@
  * PWA implementation with smart caching strategies
  */
 
-const CACHE_VERSION = /* __CACHE_VERSION__ */ 'roma-mart-13e6d55a';
+const CACHE_VERSION = /* __CACHE_VERSION__ */ 'roma-mart-9edcdbe2';
 const BASE_URL = '/';
 
 // Assets to cache immediately on install
@@ -19,25 +19,26 @@ const PRECACHE_ASSETS = [
   `${BASE_URL}android/android-launchericon-512-512.png`,
   `${BASE_URL}ios/180.png`,
   `${BASE_URL}windows11/Square150x150Logo.scale-100.png`,
-    `${BASE_URL}assets/AboutPage-DvQRkDpJ.js`,
-  `${BASE_URL}assets/AccessibilityPage-CdXqNRWp.js`,
-  `${BASE_URL}assets/ContactPage-XtKAwKoN.js`,
-  `${BASE_URL}assets/CookiesPage-BwR9WoFm.js`,
-  `${BASE_URL}assets/ImageCarousel-b0S804s-.js`,
-  `${BASE_URL}assets/LocationsPage-CXbupBT2.js`,
-  `${BASE_URL}assets/NotFoundPage-kyw7-CMh.js`,
-  `${BASE_URL}assets/PrivacyPage-BKshQ_nP.js`,
-  `${BASE_URL}assets/ReturnPolicyPage-BJOKk2iS.js`,
-  `${BASE_URL}assets/RoCafePage-ChsvFdSq.js`,
-  `${BASE_URL}assets/ServicesPage-nus90NW_.js`,
-  `${BASE_URL}assets/TermsPage-DpbbB7DP.js`,
-  `${BASE_URL}assets/icons-DbykNz_i.js`,
-  `${BASE_URL}assets/index-CniRiBHB.js`,
+    `${BASE_URL}assets/AboutPage-CDtLMsRG.js`,
+  `${BASE_URL}assets/AccessibilityPage-CeIlV7JD.js`,
+  `${BASE_URL}assets/ContactPage-DRFSoqcC.js`,
+  `${BASE_URL}assets/CookiesPage-BLuVuWCC.js`,
+  `${BASE_URL}assets/ImageCarousel-CXUwtIrg.js`,
+  `${BASE_URL}assets/LocationsPage-Drw9EmZB.js`,
+  `${BASE_URL}assets/NotFoundPage-DAdZMsN1.js`,
+  `${BASE_URL}assets/PrivacyPage-Bvxubu6O.js`,
+  `${BASE_URL}assets/ReturnPolicyPage-D-Hnbb_Y.js`,
+  `${BASE_URL}assets/RoCafePage-BhfWANt2.js`,
+  `${BASE_URL}assets/ServicesPage-vAr__a4p.js`,
+  `${BASE_URL}assets/StructuredData-DzoNbpgL.js`,
+  `${BASE_URL}assets/TermsPage-BaAvjkZw.js`,
+  `${BASE_URL}assets/icons-BLxEsZdC.js`,
+  `${BASE_URL}assets/index-CWIihE0O.js`,
   `${BASE_URL}assets/index-HMiwOfKL.css`,
-  `${BASE_URL}assets/motion-DeN7Dc_O.js`,
-  `${BASE_URL}assets/react-vendor-CPjnESO9.js`,
-  `${BASE_URL}assets/rolldown-runtime-BYbx6iT9.js`,
-  `${BASE_URL}assets/routeTitles-BB4WKkbu.js`
+  `${BASE_URL}assets/motion-XNu0OXzA.js`,
+  `${BASE_URL}assets/react-vendor-DGvnYFJT.js`,
+  `${BASE_URL}assets/rolldown-runtime-CNC7AqOf.js`,
+  `${BASE_URL}assets/routeTitles-BzFsBk0B.js`
 ];
 
 // Pages to cache on first visit (runtime caching)
